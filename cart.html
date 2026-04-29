@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | AeroTech</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .cart-item {
+      display: grid;
+      grid-template-columns: 120px 1fr auto auto;
+      gap: 20px;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    @media (max-width: 768px) {
+      .cart-item {
+        grid-template-columns: 80px 1fr;
+      }
+      .item-qty-actions, .item-total {
+        grid-column: 2 / -1;
+      }
+    }
+    .qty-btn {
+      background: var(--surface-color);
+      border: 1px solid var(--glass-border);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-btn:hover {
+      background: var(--surface-color-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo text-gradient">AeroTech</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Sign In</a>
+        <a href="cart.html" class="cart-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm4.25-11.5l-1.58 7.37A2 2 0 0 1 16.7 17H7.3a2 2 0 0 1-1.97-1.63L3.15 4H1V2h3.2l.8 4h15l-1.12 4.5z"/></svg>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header" style="padding-bottom: 40px;">
+    <div class="container">
+      <h1 class="text-gradient">Your Cart</h1>
+    </div>
+  </div>
+
+  <section class="section container" style="padding-top: 40px; min-height: 60vh;">
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px;" id="cart-layout">
+      
+      <!-- Cart Items -->
+      <div class="glass" style="padding: 20px;" id="cart-items-container">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Order Summary -->
+      <div class="glass" style="padding: 30px; height: fit-content; position: sticky; top: 120px;">
+        <h3 style="margin-bottom: 20px;">Order Summary</h3>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 15px; color: var(--text-secondary);">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">$0.00</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 15px; color: var(--text-secondary);">
+          <span>Shipping</span>
+          <span>Free</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 15px; color: var(--text-secondary);">
+          <span>Taxes</span>
+          <span id="summary-taxes">$0.00</span>
+        </div>
+        <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 20px 0;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 30px; font-size: 1.2rem; font-weight: 700;">
+          <span>Total</span>
+          <span class="text-gradient" id="summary-total">$0.00</span>
+        </div>
+        <a href="checkout.html" class="btn btn-primary" style="width: 100%; display: block; text-align: center;">Proceed to Checkout</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h2 class="logo text-gradient" style="margin-bottom: 15px;">AeroTech</h2>
+          <p>Elevating human experience through anti-gravity design.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 AeroTech Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Responsive layout adjustments
+      if (window.innerWidth <= 992) {
+        document.getElementById('cart-layout').style.gridTemplateColumns = '1fr';
+      }
+
+      renderCart();
+    });
+
+    window.addEventListener('resize', () => {
+      const layout = document.getElementById('cart-layout');
+      if (layout) {
+        if (window.innerWidth <= 992) {
+          layout.style.gridTemplateColumns = '1fr';
+        } else {
+          layout.style.gridTemplateColumns = '2fr 1fr';
+        }
+      }
+    });
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const cartData = JSON.parse(localStorage.getItem('aerotech_cart')) || [];
+      
+      if (cartData.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 50px 20px;">
+            <i class="fas fa-shopping-cart" style="font-size: 3rem; color: var(--text-secondary); margin-bottom: 20px;"></i>
+            <h3>Your cart is empty</h3>
+            <p style="color: var(--text-secondary); margin-top: 10px; margin-bottom: 30px;">Looks like you haven't added any zero-gravity tech yet.</p>
+            <a href="products.html" class="btn btn-primary">Start Shopping</a>
+          </div>
+        `;
+        updateSummary(0);
+        return;
+      }
+
+      let html = '';
+      let subtotal = 0;
+
+      cartData.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+
+        html += `
+          <div class="cart-item">
+            <div style="background: rgba(255,255,255,0.05); border-radius: 10px; padding: 10px; display: flex; align-items: center; justify-content: center;">
+              <img src="${item.image}" alt="${item.name}" style="max-height: 80px; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5));">
+            </div>
+            <div>
+              <h4 style="margin-bottom: 5px;">${item.name}</h4>
+              <div style="color: var(--text-secondary); font-size: 0.9rem;">$${item.price}</div>
+            </div>
+            <div class="item-qty-actions" style="display: flex; align-items: center; gap: 10px;">
+              <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+              <span style="font-weight: 500; width: 20px; text-align: center;">${item.quantity}</span>
+              <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+            </div>
+            <div class="item-total" style="font-weight: 700; text-align: right;">
+              $${itemTotal.toFixed(2)}
+              <br>
+              <button onclick="removeItem(${item.id})" style="background: none; border: none; color: #ff4757; font-size: 0.8rem; cursor: pointer; margin-top: 5px;">Remove</button>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      updateSummary(subtotal);
+    }
+
+    function updateQty(id, change) {
+      let cartData = JSON.parse(localStorage.getItem('aerotech_cart')) || [];
+      const item = cartData.find(i => i.id === id);
+      if (item) {
+        item.quantity += change;
+        if (item.quantity <= 0) {
+          cartData = cartData.filter(i => i.id !== id);
+        }
+        localStorage.setItem('aerotech_cart', JSON.stringify(cartData));
+        cart = cartData; // update global
+        updateCartCount();
+        renderCart();
+      }
+    }
+
+    function removeItem(id) {
+      let cartData = JSON.parse(localStorage.getItem('aerotech_cart')) || [];
+      cartData = cartData.filter(i => i.id !== id);
+      localStorage.setItem('aerotech_cart', JSON.stringify(cartData));
+      cart = cartData; // update global
+      updateCartCount();
+      renderCart();
+    }
+
+    function updateSummary(subtotal) {
+      const taxes = subtotal * 0.08; // 8% tax
+      const total = subtotal + taxes;
+
+      document.getElementById('summary-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('summary-taxes').textContent = `$${taxes.toFixed(2)}`;
+      document.getElementById('summary-total').textContent = `$${total.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>

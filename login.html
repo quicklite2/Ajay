@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | AeroTech</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-container {
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+    .auth-tabs {
+      display: flex;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .auth-tab {
+      flex: 1;
+      text-align: center;
+      padding: 15px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: var(--transition-smooth);
+    }
+    .auth-tab.active {
+      color: var(--accent-color);
+      border-bottom: 2px solid var(--accent-color);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo text-gradient">AeroTech</a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Back Home</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative;">
+    
+    <!-- Background Elements -->
+    <div class="hero-glow" style="width: 600px; height: 600px; opacity: 0.5;"></div>
+    
+    <div class="glass auth-container" style="position: relative; z-index: 2; width: 100%;">
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchTab('login')" id="tab-login">Login</div>
+        <div class="auth-tab" onclick="switchTab('signup')" id="tab-signup">Sign Up</div>
+      </div>
+
+      <!-- Login Form -->
+      <form id="form-login" onsubmit="event.preventDefault(); window.location.href='index.html';">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="form-control" required>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; font-size: 0.9rem;">
+          <label style="display: flex; align-items: center; gap: 10px; color: var(--text-secondary); cursor: pointer;">
+            <input type="checkbox"> Remember me
+          </label>
+          <a href="#" style="color: var(--accent-color);">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="form-signup" style="display: none;" onsubmit="event.preventDefault(); window.location.href='index.html';">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Create Account</button>
+      </form>
+
+    </div>
+  </section>
+
+  <script>
+    function switchTab(tab) {
+      document.getElementById('tab-login').classList.remove('active');
+      document.getElementById('tab-signup').classList.remove('active');
+      
+      document.getElementById('form-login').style.display = 'none';
+      document.getElementById('form-signup').style.display = 'none';
+
+      document.getElementById(`tab-${tab}`).classList.add('active');
+      document.getElementById(`form-${tab}`).style.display = 'block';
+    }
+  </script>
+</body>
+</html>

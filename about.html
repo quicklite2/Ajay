@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | AeroTech</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo text-gradient">AeroTech</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Shop</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Sign In</a>
+        <a href="cart.html" class="cart-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm4.25-11.5l-1.58 7.37A2 2 0 0 1 16.7 17H7.3a2 2 0 0 1-1.97-1.63L3.15 4H1V2h3.2l.8 4h15l-1.12 4.5z"/></svg>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header" style="height: 60vh; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden;">
+    <div class="hero-glow" style="width: 80vw; height: 80vw; top: 0;"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <h1 class="text-gradient" style="font-size: 4rem;">Defying Gravity.</h1>
+      <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">We believe technology shouldn't weigh you down. It should elevate your experience to new heights.</p>
+    </div>
+  </div>
+
+  <section class="section container">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;" id="about-layout-1">
+      <div class="section-animate">
+        <h2 style="margin-bottom: 20px;">Our Mission</h2>
+        <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 20px;">At AeroTech, we engineer the extraordinary. Founded in 2024 by a team of ex-aerospace engineers and audiophiles, our mission is to seamlessly blend weightless design with uncompromising performance.</p>
+        <p style="color: var(--text-secondary); font-size: 1.1rem;">Every product we create is a testament to the "anti-gravity" philosophy: striking aesthetics, effortless usability, and floating acoustic chambers that deliver pure, unadulterated sound.</p>
+      </div>
+      <div class="glass" style="padding: 20px; position: relative;">
+        <img src="https://images.unsplash.com/photo-1550009158-9effb619a635?auto=format&fit=crop&w=800&q=80" alt="Engineering" class="floating" style="border-radius: 10px;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h2 class="logo text-gradient" style="margin-bottom: 15px;">AeroTech</h2>
+          <p>Elevating human experience through anti-gravity design.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 AeroTech Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.innerWidth <= 768) {
+        document.getElementById('about-layout-1').style.gridTemplateColumns = '1fr';
+      }
+    });
+    window.addEventListener('resize', () => {
+      const layout = document.getElementById('about-layout-1');
+      if(layout) {
+        if (window.innerWidth <= 768) layout.style.gridTemplateColumns = '1fr';
+        else layout.style.gridTemplateColumns = '1fr 1fr';
+      }
+    });
+  </script>
+</body>
+</html>

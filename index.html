@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroTech | Premium Audio & Tech</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Include FontAwesome for icons (optional, but good for cart/socials) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo text-gradient">AeroTech</a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="products.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Sign In</a>
+        <a href="cart.html" class="cart-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm4.25-11.5l-1.58 7.37A2 2 0 0 1 16.7 17H7.3a2 2 0 0 1-1.97-1.63L3.15 4H1V2h3.2l.8 4h15l-1.12 4.5z"/></svg>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero container">
+    <div class="hero-content">
+      <span class="hero-subtitle">New Arrival</span>
+      <h1 class="text-gradient">Experience<br>Zero Gravity Audio.</h1>
+      <p>Discover the Aero X-1 Headphones. Engineered for weightless comfort and immersive, high-fidelity sound.</p>
+      <div style="display: flex; gap: 20px;">
+        <a href="products.html" class="btn btn-primary">Shop Collection</a>
+        <a href="product-detail.html?id=1" class="btn btn-outline">Explore X-1</a>
+      </div>
+    </div>
+    <div class="hero-image-container">
+      <div class="hero-glow"></div>
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Aero X-1 Headphones" class="hero-image floating">
+    </div>
+  </section>
+
+  <!-- Featured Categories (Anti-Gravity UI) -->
+  <section class="section container section-animate">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px;">
+      <h2>Featured Categories</h2>
+      <a href="products.html" style="color: var(--accent-color); font-weight: 500;">View All</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+      
+      <a href="products.html" class="glass glass-panel" style="padding: 40px; text-align: center; display: block; overflow: hidden; position: relative;">
+        <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: rgba(0,255,204,0.1); border-radius: 50%; filter: blur(30px);"></div>
+        <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=400&q=80" alt="Audio" class="floating" style="max-height: 150px; margin: 0 auto 20px; animation-duration: 5s;">
+        <h3>Audio</h3>
+        <p style="color: var(--text-secondary); margin-top: 10px; font-size: 0.9rem;">Immersive Soundscapes</p>
+      </a>
+
+      <a href="products.html" class="glass glass-panel" style="padding: 40px; text-align: center; display: block; overflow: hidden; position: relative;">
+        <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: rgba(0,136,255,0.1); border-radius: 50%; filter: blur(30px);"></div>
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" alt="Wearables" class="floating" style="max-height: 150px; margin: 0 auto 20px; animation-duration: 7s;">
+        <h3>Wearables</h3>
+        <p style="color: var(--text-secondary); margin-top: 10px; font-size: 0.9rem;">Next-Gen Tracking</p>
+      </a>
+
+      <a href="products.html" class="glass glass-panel" style="padding: 40px; text-align: center; display: block; overflow: hidden; position: relative;">
+        <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: rgba(255,0,204,0.1); border-radius: 50%; filter: blur(30px);"></div>
+        <img src="https://images.unsplash.com/photo-1579829366248-204fe8413f31?auto=format&fit=crop&w=400&q=80" alt="Gadgets" class="floating" style="max-height: 150px; margin: 0 auto 20px; animation-duration: 6s;">
+        <h3>Gadgets</h3>
+        <p style="color: var(--text-secondary); margin-top: 10px; font-size: 0.9rem;">Future Tech Now</p>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section container section-animate">
+    <div style="text-align: center; margin-bottom: 50px;">
+      <h2>Trending Now</h2>
+      <p style="color: var(--text-secondary); margin-top: 10px;">Our most sought-after tech, designed to elevate your reality.</p>
+    </div>
+    <!-- Script will populate this div -->
+    <div id="featured-products" class="products-grid"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h2 class="logo text-gradient" style="margin-bottom: 15px;">AeroTech</h2>
+          <p>Elevating human experience through anti-gravity design and next-generation technology. Redefining what's possible.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="#">Audio</a></li>
+            <li><a href="#">Wearables</a></li>
+            <li><a href="#">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 AeroTech Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- App Scripts -->
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Render 4 products on the home page
+      renderProducts('featured-products', 4);
+    });
+  </script>
+</body>
+</html>
